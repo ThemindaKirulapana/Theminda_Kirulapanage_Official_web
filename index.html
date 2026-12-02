@@ -1269,6 +1269,176 @@
         padding: 80px 0;
       }
     }
+
+    /* ===== Christmas effects ============================================================================================= */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    .xmas-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0 10px;
+      display: flex;
+      justify-content: space-between;
+      list-style: none;
+      pointer-events: none;
+      z-index: 9999;
+      box-sizing: border-box;
+    }
+
+    .xmas-lights::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #1b1b1b;
+    }
+
+    .xmas-lights li {
+      position: relative;
+      width: 12px;
+      height: 22px;
+      margin-top: 8px;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      background: var(--c);
+      box-shadow: 0 4px 14px 2px var(--c);
+      animation: twinkle 1.6s ease-in-out infinite;
+    }
+
+    .xmas-lights li::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    .xmas-lights li:nth-child(4n + 1) {
+      --c: #ff3b3b;
+      animation-delay: 0s;
+    }
+
+    .xmas-lights li:nth-child(4n + 2) {
+      --c: #ffd93b;
+      animation-delay: 0.4s;
+    }
+
+    .xmas-lights li:nth-child(4n + 3) {
+      --c: #3bff7a;
+      animation-delay: 0.8s;
+    }
+
+    .xmas-lights li:nth-child(4n + 4) {
+      --c: #3bb4ff;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(0.9);
+        box-shadow: 0 2px 6px 0 var(--c);
+      }
+    }
+
+    .xmas-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10000;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: #c0392b;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .xmas-toggle:hover {
+      transform: scale(1.12) rotate(-8deg);
+    }
+
+    body.xmas-off #snow-canvas,
+    body.xmas-off .xmas-lights {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-lights li {
+        animation: none;
+      }
+    }
+
+    /* ---- Flying Santa sleigh ---- */
+    .xmas-sleigh {
+      position: fixed;
+      top: 14%;
+      left: 0;
+      font-size: 44px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9997;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+      animation: sleigh-fly 16s linear infinite;
+    }
+
+    @keyframes sleigh-fly {
+      0% {
+        transform: translate(100vw, 0);
+      }
+
+      20% {
+        transform: translate(70vw, -25px);
+      }
+
+      40% {
+        transform: translate(40vw, 15px);
+      }
+
+      60% {
+        transform: translate(10vw, -20px);
+      }
+
+      80% {
+        transform: translate(-30vw, 0);
+      }
+
+      100% {
+        transform: translate(-30vw, 0);
+      }
+
+      /* rest offscreen before next flight */
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-sleigh {
+        display: none;
+      }
+    }
   </style>
 
 </head>
@@ -1359,6 +1529,7 @@
             <!-- id="page-view-count" -->
 
           </p>
+          <div class="xmas-sleigh" aria-hidden="true">🦌🛷🛷 Merry Christmas!</div>
 
           <div class="hero-cta">
             <details class="resume-dropdown">
@@ -1860,7 +2031,7 @@
       </button>
     </div>
     <p>© 2026 Renuka Theminda Kirulapana</p>
-    <p style="font-size: 12px; color: rgba(137, 229, 103, 0.5);"> Last updated : 05 November 2026</p>
+    <p style="font-size: 12px; color: rgba(137, 229, 103, 0.5);"> Last updated : 02 December 2026</p>
 
 
     <p style="font-size:12px; color:var(--muted); font-family:monospace;">
@@ -2016,47 +2187,47 @@
     /* ── PAGE VIEW COUNTER ─────────────────────────────────────── */
 
     (() => {
-  const code = 'renukatheminda';
-  const base = `https://${code}.goatcounter.com`;
-  const counter = document.getElementById('page-view-counter');
-  const count = document.getElementById('page-view-count');
+      const code = 'renukatheminda';
+      const base = `https://${code}.goatcounter.com`;
+      const counter = document.getElementById('page-view-counter');
+      const count = document.getElementById('page-view-count');
 
-  // Use a NEW token with only "Read statistics" ticked
-  const API_TOKEN = '1o4zuxynxomr31ba3diskr84xg3ftbgsum8xn3gp7lyyehbary';
+      // Use a NEW token with only "Read statistics" ticked
+      const API_TOKEN = '1o4zuxynxomr31ba3diskr84xg3ftbgsum8xn3gp7lyyehbary';
 
-  async function loadCount() {
-    try {
-      const url = new URL(`${base}/api/v0/stats/total`);
-      //url.searchParams.set('start', '2020-01-01T00:00:00Z');
-      //url.searchParams.set('end', new Date().toISOString());
+      async function loadCount() {
+        try {
+          const url = new URL(`${base}/api/v0/stats/total`);
+          //url.searchParams.set('start', '2020-01-01T00:00:00Z');
+          //url.searchParams.set('end', new Date().toISOString());
 
-      const r = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${API_TOKEN}`,
-          'Content-Type': 'application/json',
-        },
-      });
-      if (!r.ok) throw new Error(`GoatCounter returned ${r.status}`);
+          const r = await fetch(url, {
+            headers: {
+              Authorization: `Bearer ${API_TOKEN}`,
+              'Content-Type': 'application/json',
+            },
+          });
+          if (!r.ok) throw new Error(`GoatCounter returned ${r.status}`);
 
-      const data = await r.json();
-      console.log('GoatCounter total response:', data); // check this matches your dashboard
-      count.textContent = Number(data.total).toLocaleString();
-    } catch (err) {
-      console.error('Unable to load page views:', err);
-      count.textContent = 'Unavailable';
-    }
-  }
+          const data = await r.json();
+          console.log('GoatCounter total response:', data); // check this matches your dashboard
+          count.textContent = Number(data.total).toLocaleString();
+        } catch (err) {
+          console.error('Unable to load page views:', err);
+          count.textContent = 'Unavailable';
+        }
+      }
 
-  const tracker = document.createElement('script');
-  tracker.async = true;
-  tracker.src = 'https://gc.zgo.at/count.js';
-  tracker.dataset.goatcounter = `${base}/count`;
-  tracker.onload = () => setTimeout(loadCount, 1500); // let this visit be recorded first
-  tracker.onerror = loadCount;                        // ad blocker: still show the number
-  document.head.appendChild(tracker);
-  counter.hidden = false;
-})();
-     
+      const tracker = document.createElement('script');
+      tracker.async = true;
+      tracker.src = 'https://gc.zgo.at/count.js';
+      tracker.dataset.goatcounter = `${base}/count`;
+      tracker.onload = () => setTimeout(loadCount, 1500); // let this visit be recorded first
+      tracker.onerror = loadCount;                        // ad blocker: still show the number
+      document.head.appendChild(tracker);
+      counter.hidden = false;
+    })();
+
 
     // (() => {
     //   const code = 'renukatheminda';
@@ -2075,14 +2246,14 @@
     //     return parseInt(String(data.count).replace(/\s/g, ''), 10) || 0; // ensure it's a number
     //   }
 
-      
+
 
     //   async function loadCount() {
     //     try {
     //       const counts = await Promise.all(paths.map(getCount));
     //      // console.log('Counts for paths', paths, counts);
     //       count.textContent = counts.reduce((a, b) => a + b , 0); // sum all counts
-         
+
     //     } catch (err) {
     //       console.error('Unable to load page views:', err);
     //       count.textContent = 'Unavailable';
@@ -2100,7 +2271,83 @@
     // })();
 
 
+    (function () {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
+      // Snow
+      const canvas = document.createElement("canvas");
+      canvas.id = "snow-canvas";
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+
+      let w, h, flakes = [], running = true, rafId;
+      const FLAKE_COUNT = reduceMotion ? 40 : 140;
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function makeFlake(randomY) {
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -10,
+          r: Math.random() * 3 + 1,
+          speed: Math.random() * 1 + 0.5,
+          drift: Math.random() * 0.6 - 0.3,
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        for (const f of flakes) {
+          f.phase += 0.02;
+          f.y += f.speed;
+          f.x += f.drift + Math.sin(f.phase) * 0.5;
+
+          if (f.y > h + 10) Object.assign(f, makeFlake(false));
+          if (f.x > w + 10) f.x = -10;
+          if (f.x < -10) f.x = w + 10;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      flakes = Array.from({ length: FLAKE_COUNT }, () => makeFlake(true));
+      draw();
+
+      // Toggle button
+      const btn = document.createElement("button");
+      btn.className = "xmas-toggle";
+      btn.setAttribute("aria-label", "Toggle Christmas effects");
+      btn.textContent = "🎄";
+      document.body.appendChild(btn);
+
+      function setEnabled(on) {
+        document.body.classList.toggle("xmas-off", !on);
+        if (on && !running) { running = true; draw(); }
+        if (!on && running) { running = false; cancelAnimationFrame(rafId); }
+        try { localStorage.setItem("xmas", on ? "on" : "off"); } catch (e) { }
+      }
+
+      btn.addEventListener("click", () => setEnabled(document.body.classList.contains("xmas-off")));
+
+      let saved = "on";
+      try { saved = localStorage.getItem("xmas") || "on"; } catch (e) { }
+      setEnabled(saved === "on");
+    })();
   </script>
 
 
