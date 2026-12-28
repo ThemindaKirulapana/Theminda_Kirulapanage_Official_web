@@ -2227,83 +2227,83 @@
     })();
 
 
-    (function () {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // (function () {
+    //   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
-      // Snow
-      const canvas = document.createElement("canvas");
-      canvas.id = "snow-canvas";
-      document.body.appendChild(canvas);
-      const ctx = canvas.getContext("2d");
+    //   // Snow
+    //   const canvas = document.createElement("canvas");
+    //   canvas.id = "snow-canvas";
+    //   document.body.appendChild(canvas);
+    //   const ctx = canvas.getContext("2d");
 
-      let w, h, flakes = [], running = true, rafId;
-      const FLAKE_COUNT = reduceMotion ? 40 : 140;
+    //   let w, h, flakes = [], running = true, rafId;
+    //   const FLAKE_COUNT = reduceMotion ? 40 : 140;
 
-      function resize() {
-        const dpr = window.devicePixelRatio || 1;
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+    //   function resize() {
+    //     const dpr = window.devicePixelRatio || 1;
+    //     w = window.innerWidth;
+    //     h = window.innerHeight;
+    //     canvas.width = w * dpr;
+    //     canvas.height = h * dpr;
+    //     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    //   }
 
-      function makeFlake(randomY) {
-        return {
-          x: Math.random() * w,
-          y: randomY ? Math.random() * h : -10,
-          r: Math.random() * 3 + 1,
-          speed: Math.random() * 1 + 0.5,
-          drift: Math.random() * 0.6 - 0.3,
-          phase: Math.random() * Math.PI * 2
-        };
-      }
+    //   function makeFlake(randomY) {
+    //     return {
+    //       x: Math.random() * w,
+    //       y: randomY ? Math.random() * h : -10,
+    //       r: Math.random() * 3 + 1,
+    //       speed: Math.random() * 1 + 0.5,
+    //       drift: Math.random() * 0.6 - 0.3,
+    //       phase: Math.random() * Math.PI * 2
+    //     };
+    //   }
 
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        for (const f of flakes) {
-          f.phase += 0.02;
-          f.y += f.speed;
-          f.x += f.drift + Math.sin(f.phase) * 0.5;
+    //   function draw() {
+    //     ctx.clearRect(0, 0, w, h);
+    //     ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    //     for (const f of flakes) {
+    //       f.phase += 0.02;
+    //       f.y += f.speed;
+    //       f.x += f.drift + Math.sin(f.phase) * 0.5;
 
-          if (f.y > h + 10) Object.assign(f, makeFlake(false));
-          if (f.x > w + 10) f.x = -10;
-          if (f.x < -10) f.x = w + 10;
+    //       if (f.y > h + 10) Object.assign(f, makeFlake(false));
+    //       if (f.x > w + 10) f.x = -10;
+    //       if (f.x < -10) f.x = w + 10;
 
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        rafId = requestAnimationFrame(draw);
-      }
+    //       ctx.beginPath();
+    //       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    //       ctx.fill();
+    //     }
+    //     rafId = requestAnimationFrame(draw);
+    //   }
 
-      window.addEventListener("resize", resize);
-      resize();
-      flakes = Array.from({ length: FLAKE_COUNT }, () => makeFlake(true));
-      draw();
+    //   window.addEventListener("resize", resize);
+    //   resize();
+    //   flakes = Array.from({ length: FLAKE_COUNT }, () => makeFlake(true));
+    //   draw();
 
-      // Toggle button
-      const btn = document.createElement("button");
-      btn.className = "xmas-toggle";
-      btn.setAttribute("aria-label", "Toggle Christmas effects");
-      btn.textContent = "🎄";
-      document.body.appendChild(btn);
+    //   // Toggle button
+    //   const btn = document.createElement("button");
+    //   btn.className = "xmas-toggle";
+    //   btn.setAttribute("aria-label", "Toggle Christmas effects");
+    //   btn.textContent = "🎄";
+    //   document.body.appendChild(btn);
 
-      function setEnabled(on) {
-        document.body.classList.toggle("xmas-off", !on);
-        if (on && !running) { running = true; draw(); }
-        if (!on && running) { running = false; cancelAnimationFrame(rafId); }
-        try { localStorage.setItem("xmas", on ? "on" : "off"); } catch (e) { }
-      }
+    //   function setEnabled(on) {
+    //     document.body.classList.toggle("xmas-off", !on);
+    //     if (on && !running) { running = true; draw(); }
+    //     if (!on && running) { running = false; cancelAnimationFrame(rafId); }
+    //     try { localStorage.setItem("xmas", on ? "on" : "off"); } catch (e) { }
+    //   }
 
-      btn.addEventListener("click", () => setEnabled(document.body.classList.contains("xmas-off")));
+    //   btn.addEventListener("click", () => setEnabled(document.body.classList.contains("xmas-off")));
 
-      let saved = "on";
-      try { saved = localStorage.getItem("xmas") || "on"; } catch (e) { }
-      setEnabled(saved === "on");
-    })();
+    //   let saved = "on";
+    //   try { saved = localStorage.getItem("xmas") || "on"; } catch (e) { }
+    //   setEnabled(saved === "on");
+    // })();
   </script>
 
 
